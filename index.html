@@ -98,6 +98,30 @@
                     <label class="block text-sm font-medium text-slate-400 mb-2">Enter Grammar Rules (one per line)</label>
                     <textarea id="rules-input" rows="8" class="w-full bg-slate-800 text-slate-100 p-4 border border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none font-mono text-lg" placeholder="S -> aB | bA&#10;A -> a | aS | bAA&#10;B -> b | bS | aBB"></textarea>
                 </div>
+                <!-- Quick-Insert Symbol Buttons -->
+                <div class="mt-3">
+                    <label class="block text-xs font-medium text-slate-500 uppercase tracking-widest mb-2">Quick Insert Symbols</label>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="insertSymbol('rules-input', 'ε')" class="px-3 py-1.5 bg-yellow-500/10 hover:bg-yellow-500/25 text-yellow-400 font-mono font-bold text-sm rounded-lg border border-yellow-500/30 transition-all hover:scale-105 active:scale-95" title="Epsilon (empty string)">ε</button>
+                        <button onclick="insertSymbol('rules-input', ' -> ')" class="px-3 py-1.5 bg-slate-700 hover:bg-slate-600 text-slate-300 font-mono font-bold text-sm rounded-lg border border-slate-600 transition-all hover:scale-105 active:scale-95" title="Arrow">→</button>
+                        <button onclick="insertSymbol('rules-input', ' | ')" class="px-3 py-1.5 bg-slate-700 hover:bg-slate-600 text-slate-300 font-mono font-bold text-sm rounded-lg border border-slate-600 transition-all hover:scale-105 active:scale-95" title="Pipe (alternative)">|</button>
+                        <span class="w-px bg-slate-700 mx-1"></span>
+                        <button onclick="insertSymbol('rules-input', 'S')" class="px-3 py-1.5 bg-blue-500/10 hover:bg-blue-500/25 text-blue-400 font-mono font-bold text-sm rounded-lg border border-blue-500/30 transition-all hover:scale-105 active:scale-95">S</button>
+                        <button onclick="insertSymbol('rules-input', 'A')" class="px-3 py-1.5 bg-blue-500/10 hover:bg-blue-500/25 text-blue-400 font-mono font-bold text-sm rounded-lg border border-blue-500/30 transition-all hover:scale-105 active:scale-95">A</button>
+                        <button onclick="insertSymbol('rules-input', 'B')" class="px-3 py-1.5 bg-blue-500/10 hover:bg-blue-500/25 text-blue-400 font-mono font-bold text-sm rounded-lg border border-blue-500/30 transition-all hover:scale-105 active:scale-95">B</button>
+                        <button onclick="insertSymbol('rules-input', 'C')" class="px-3 py-1.5 bg-blue-500/10 hover:bg-blue-500/25 text-blue-400 font-mono font-bold text-sm rounded-lg border border-blue-500/30 transition-all hover:scale-105 active:scale-95">C</button>
+                        <button onclick="insertSymbol('rules-input', 'D')" class="px-3 py-1.5 bg-blue-500/10 hover:bg-blue-500/25 text-blue-400 font-mono font-bold text-sm rounded-lg border border-blue-500/30 transition-all hover:scale-105 active:scale-95">D</button>
+                        <span class="w-px bg-slate-700 mx-1"></span>
+                        <button onclick="insertSymbol('rules-input', 'W')" class="px-3 py-1.5 bg-indigo-500/10 hover:bg-indigo-500/25 text-indigo-400 font-mono font-bold text-sm rounded-lg border border-indigo-500/30 transition-all hover:scale-105 active:scale-95">W</button>
+                        <button onclick="insertSymbol('rules-input', 'X')" class="px-3 py-1.5 bg-indigo-500/10 hover:bg-indigo-500/25 text-indigo-400 font-mono font-bold text-sm rounded-lg border border-indigo-500/30 transition-all hover:scale-105 active:scale-95">X</button>
+                        <button onclick="insertSymbol('rules-input', 'Y')" class="px-3 py-1.5 bg-indigo-500/10 hover:bg-indigo-500/25 text-indigo-400 font-mono font-bold text-sm rounded-lg border border-indigo-500/30 transition-all hover:scale-105 active:scale-95">Y</button>
+                        <button onclick="insertSymbol('rules-input', 'Z')" class="px-3 py-1.5 bg-indigo-500/10 hover:bg-indigo-500/25 text-indigo-400 font-mono font-bold text-sm rounded-lg border border-indigo-500/30 transition-all hover:scale-105 active:scale-95">Z</button>
+                        <span class="w-px bg-slate-700 mx-1"></span>
+                        <button onclick="insertSymbol('rules-input', 'a')" class="px-3 py-1.5 bg-pink-500/10 hover:bg-pink-500/25 text-pink-400 font-mono font-bold text-sm rounded-lg border border-pink-500/30 transition-all hover:scale-105 active:scale-95">a</button>
+                        <button onclick="insertSymbol('rules-input', 'b')" class="px-3 py-1.5 bg-pink-500/10 hover:bg-pink-500/25 text-pink-400 font-mono font-bold text-sm rounded-lg border border-pink-500/30 transition-all hover:scale-105 active:scale-95">b</button>
+                        <button onclick="insertSymbol('rules-input', 'c')" class="px-3 py-1.5 bg-pink-500/10 hover:bg-pink-500/25 text-pink-400 font-mono font-bold text-sm rounded-lg border border-pink-500/30 transition-all hover:scale-105 active:scale-95">c</button>
+                    </div>
+                </div>
                 <div class="flex justify-end">
                     <button onclick="startConversionFromText()" class="px-8 py-3 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-xl shadow-lg shadow-blue-900/20 transition-all transform hover:scale-[1.02] active:scale-[0.98]">
                         Parse & Start Conversion
@@ -119,6 +143,32 @@
                             <input id="ui-rhs" type="text" class="w-full bg-slate-700 text-slate-100 p-3 border border-slate-600 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" placeholder="e.g. aB | bA">
                         </div>
                         <button onclick="addUIRule()" class="px-6 py-3 bg-slate-700 hover:bg-slate-600 text-white font-medium rounded-lg transition-all">Add Rule</button>
+                    </div>
+                    <!-- Quick-Insert Symbol Buttons for UI Builder -->
+                    <div class="mt-4 pt-4 border-t border-slate-700">
+                        <label class="block text-xs font-medium text-slate-500 uppercase tracking-widest mb-2">Quick Insert (LHS)</label>
+                        <div class="flex flex-wrap gap-2 mb-3">
+                            <button onclick="insertSymbol('ui-lhs', 'S')" class="px-3 py-1.5 bg-blue-500/10 hover:bg-blue-500/25 text-blue-400 font-mono font-bold text-sm rounded-lg border border-blue-500/30 transition-all hover:scale-105 active:scale-95">S</button>
+                            <button onclick="insertSymbol('ui-lhs', 'A')" class="px-3 py-1.5 bg-blue-500/10 hover:bg-blue-500/25 text-blue-400 font-mono font-bold text-sm rounded-lg border border-blue-500/30 transition-all hover:scale-105 active:scale-95">A</button>
+                            <button onclick="insertSymbol('ui-lhs', 'B')" class="px-3 py-1.5 bg-blue-500/10 hover:bg-blue-500/25 text-blue-400 font-mono font-bold text-sm rounded-lg border border-blue-500/30 transition-all hover:scale-105 active:scale-95">B</button>
+                            <button onclick="insertSymbol('ui-lhs', 'C')" class="px-3 py-1.5 bg-blue-500/10 hover:bg-blue-500/25 text-blue-400 font-mono font-bold text-sm rounded-lg border border-blue-500/30 transition-all hover:scale-105 active:scale-95">C</button>
+                            <button onclick="insertSymbol('ui-lhs', 'D')" class="px-3 py-1.5 bg-blue-500/10 hover:bg-blue-500/25 text-blue-400 font-mono font-bold text-sm rounded-lg border border-blue-500/30 transition-all hover:scale-105 active:scale-95">D</button>
+                        </div>
+                        <label class="block text-xs font-medium text-slate-500 uppercase tracking-widest mb-2">Quick Insert (RHS)</label>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="insertSymbol('ui-rhs', 'ε')" class="px-3 py-1.5 bg-yellow-500/10 hover:bg-yellow-500/25 text-yellow-400 font-mono font-bold text-sm rounded-lg border border-yellow-500/30 transition-all hover:scale-105 active:scale-95" title="Epsilon">ε</button>
+                            <button onclick="insertSymbol('ui-rhs', ' | ')" class="px-3 py-1.5 bg-slate-700 hover:bg-slate-600 text-slate-300 font-mono font-bold text-sm rounded-lg border border-slate-600 transition-all hover:scale-105 active:scale-95">|</button>
+                            <span class="w-px bg-slate-700 mx-1"></span>
+                            <button onclick="insertSymbol('ui-rhs', 'S')" class="px-3 py-1.5 bg-blue-500/10 hover:bg-blue-500/25 text-blue-400 font-mono font-bold text-sm rounded-lg border border-blue-500/30 transition-all hover:scale-105 active:scale-95">S</button>
+                            <button onclick="insertSymbol('ui-rhs', 'A')" class="px-3 py-1.5 bg-blue-500/10 hover:bg-blue-500/25 text-blue-400 font-mono font-bold text-sm rounded-lg border border-blue-500/30 transition-all hover:scale-105 active:scale-95">A</button>
+                            <button onclick="insertSymbol('ui-rhs', 'B')" class="px-3 py-1.5 bg-blue-500/10 hover:bg-blue-500/25 text-blue-400 font-mono font-bold text-sm rounded-lg border border-blue-500/30 transition-all hover:scale-105 active:scale-95">B</button>
+                            <button onclick="insertSymbol('ui-rhs', 'C')" class="px-3 py-1.5 bg-blue-500/10 hover:bg-blue-500/25 text-blue-400 font-mono font-bold text-sm rounded-lg border border-blue-500/30 transition-all hover:scale-105 active:scale-95">C</button>
+                            <button onclick="insertSymbol('ui-rhs', 'D')" class="px-3 py-1.5 bg-blue-500/10 hover:bg-blue-500/25 text-blue-400 font-mono font-bold text-sm rounded-lg border border-blue-500/30 transition-all hover:scale-105 active:scale-95">D</button>
+                            <span class="w-px bg-slate-700 mx-1"></span>
+                            <button onclick="insertSymbol('ui-rhs', 'a')" class="px-3 py-1.5 bg-pink-500/10 hover:bg-pink-500/25 text-pink-400 font-mono font-bold text-sm rounded-lg border border-pink-500/30 transition-all hover:scale-105 active:scale-95">a</button>
+                            <button onclick="insertSymbol('ui-rhs', 'b')" class="px-3 py-1.5 bg-pink-500/10 hover:bg-pink-500/25 text-pink-400 font-mono font-bold text-sm rounded-lg border border-pink-500/30 transition-all hover:scale-105 active:scale-95">b</button>
+                            <button onclick="insertSymbol('ui-rhs', 'c')" class="px-3 py-1.5 bg-pink-500/10 hover:bg-pink-500/25 text-pink-400 font-mono font-bold text-sm rounded-lg border border-pink-500/30 transition-all hover:scale-105 active:scale-95">c</button>
+                        </div>
                     </div>
                 </div>
 
@@ -642,6 +692,20 @@
             });
 
             return new Grammar(startSymbol, productions);
+        }
+
+        function insertSymbol(inputId, symbol) {
+            const el = document.getElementById(inputId);
+            if (!el) return;
+            el.focus();
+            const start = el.selectionStart;
+            const end = el.selectionEnd;
+            const before = el.value.substring(0, start);
+            const after = el.value.substring(end);
+            el.value = before + symbol + after;
+            const newPos = start + symbol.length;
+            el.setSelectionRange(newPos, newPos);
+            el.focus();
         }
 
         function setTab(tab) {
