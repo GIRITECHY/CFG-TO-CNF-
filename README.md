@@ -5,7 +5,7 @@ This project is an advanced, visually interactive web application that converts 
 
 ## Folder Structure
 ```text
-cfg-to-cnf/
+CFG to CNF/
 ├── index.html       # The main HTML structure and layout of the application
 ├── style.css        # The extracted styling rules and custom CSS variables
 ├── script.js        # The core conversion engine and UI rendering logic
