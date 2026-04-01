@@ -87,13 +87,7 @@
         
         <!-- Input Section -->
         <section class="mb-12">
-            <div class="flex border-b border-slate-700 mb-6">
-                <button onclick="setTab('text')" id="tab-text" class="px-6 py-3 font-medium active-tab transition-all">Text Box Input</button>
-                <button onclick="setTab('ui')" id="tab-ui" class="px-6 py-3 font-medium text-slate-400 hover:text-slate-200 transition-all">UI Builder</button>
-            </div>
-
-            <!-- Tab: Text -->
-            <div id="content-text" class="space-y-4">
+            <div class="space-y-4">
                 <div class="relative">
                     <label class="block text-sm font-medium text-slate-400 mb-2">Enter Grammar Rules (one per line)</label>
                     <textarea id="rules-input" rows="8" class="w-full bg-slate-800 text-slate-100 p-4 border border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none font-mono text-lg" placeholder="S -> aB | bA&#10;A -> a | aS | bAA&#10;B -> b | bS | aBB"></textarea>
@@ -121,64 +115,22 @@
                         <button onclick="insertSymbol('rules-input', 'b')" class="px-3 py-1.5 bg-pink-500/10 hover:bg-pink-500/25 text-pink-400 font-mono font-bold text-sm rounded-lg border border-pink-500/30 transition-all hover:scale-105 active:scale-95">b</button>
                         <button onclick="insertSymbol('rules-input', 'c')" class="px-3 py-1.5 bg-pink-500/10 hover:bg-pink-500/25 text-pink-400 font-mono font-bold text-sm rounded-lg border border-pink-500/30 transition-all hover:scale-105 active:scale-95">c</button>
                     </div>
+                    <!-- Quick Insert Digit Terminals: 0-5 -->
+                    <div class="mt-3">
+                        <label class="block text-xs font-medium text-teal-500/80 uppercase tracking-widest mb-2">Quick Insert Terminals:</label>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="insertSymbol('rules-input', '0')" class="px-3 py-1.5 bg-teal-500/10 hover:bg-teal-500/25 text-teal-300 font-mono font-bold text-sm rounded-full border border-teal-500/40 transition-all hover:scale-105 active:scale-95" title="Terminal digit 0">0</button>
+                            <button onclick="insertSymbol('rules-input', '1')" class="px-3 py-1.5 bg-teal-500/10 hover:bg-teal-500/25 text-teal-300 font-mono font-bold text-sm rounded-full border border-teal-500/40 transition-all hover:scale-105 active:scale-95" title="Terminal digit 1">1</button>
+                            <button onclick="insertSymbol('rules-input', '2')" class="px-3 py-1.5 bg-teal-500/10 hover:bg-teal-500/25 text-teal-300 font-mono font-bold text-sm rounded-full border border-teal-500/40 transition-all hover:scale-105 active:scale-95" title="Terminal digit 2">2</button>
+                            <button onclick="insertSymbol('rules-input', '3')" class="px-3 py-1.5 bg-teal-500/10 hover:bg-teal-500/25 text-teal-300 font-mono font-bold text-sm rounded-full border border-teal-500/40 transition-all hover:scale-105 active:scale-95" title="Terminal digit 3">3</button>
+                            <button onclick="insertSymbol('rules-input', '4')" class="px-3 py-1.5 bg-teal-500/10 hover:bg-teal-500/25 text-teal-300 font-mono font-bold text-sm rounded-full border border-teal-500/40 transition-all hover:scale-105 active:scale-95" title="Terminal digit 4">4</button>
+                            <button onclick="insertSymbol('rules-input', '5')" class="px-3 py-1.5 bg-teal-500/10 hover:bg-teal-500/25 text-teal-300 font-mono font-bold text-sm rounded-full border border-teal-500/40 transition-all hover:scale-105 active:scale-95" title="Terminal digit 5">5</button>
+                        </div>
+                    </div>
                 </div>
                 <div class="flex justify-end">
                     <button onclick="startConversionFromText()" class="px-8 py-3 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-xl shadow-lg shadow-blue-900/20 transition-all transform hover:scale-[1.02] active:scale-[0.98]">
                         Parse & Start Conversion
-                    </button>
-                </div>
-            </div>
-
-            <!-- Tab: UI Builder -->
-            <div id="content-ui" class="hidden space-y-6">
-                <div class="bg-slate-800/50 p-6 rounded-2xl border border-slate-700">
-                    <div class="flex flex-wrap items-end gap-4">
-                        <div class="flex-1 min-w-[120px]">
-                            <label class="block text-sm font-medium text-slate-400 mb-2">LHS (Variable)</label>
-                            <input id="ui-lhs" type="text" class="w-full bg-slate-700 text-slate-100 p-3 border border-slate-600 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" placeholder="e.g. S">
-                        </div>
-                        <div class="pt-3 text-slate-500 text-2xl font-light">&rarr;</div>
-                        <div class="flex-[3] min-w-[200px]">
-                            <label class="block text-sm font-medium text-slate-400 mb-2">RHS (Production Rules, use | for alternatives)</label>
-                            <input id="ui-rhs" type="text" class="w-full bg-slate-700 text-slate-100 p-3 border border-slate-600 rounded-lg focus:ring-2 focus:ring-blue-500 outline-none" placeholder="e.g. aB | bA">
-                        </div>
-                        <button onclick="addUIRule()" class="px-6 py-3 bg-slate-700 hover:bg-slate-600 text-white font-medium rounded-lg transition-all">Add Rule</button>
-                    </div>
-                    <!-- Quick-Insert Symbol Buttons for UI Builder -->
-                    <div class="mt-4 pt-4 border-t border-slate-700">
-                        <label class="block text-xs font-medium text-slate-500 uppercase tracking-widest mb-2">Quick Insert (LHS)</label>
-                        <div class="flex flex-wrap gap-2 mb-3">
-                            <button onclick="insertSymbol('ui-lhs', 'S')" class="px-3 py-1.5 bg-blue-500/10 hover:bg-blue-500/25 text-blue-400 font-mono font-bold text-sm rounded-lg border border-blue-500/30 transition-all hover:scale-105 active:scale-95">S</button>
-                            <button onclick="insertSymbol('ui-lhs', 'A')" class="px-3 py-1.5 bg-blue-500/10 hover:bg-blue-500/25 text-blue-400 font-mono font-bold text-sm rounded-lg border border-blue-500/30 transition-all hover:scale-105 active:scale-95">A</button>
-                            <button onclick="insertSymbol('ui-lhs', 'B')" class="px-3 py-1.5 bg-blue-500/10 hover:bg-blue-500/25 text-blue-400 font-mono font-bold text-sm rounded-lg border border-blue-500/30 transition-all hover:scale-105 active:scale-95">B</button>
-                            <button onclick="insertSymbol('ui-lhs', 'C')" class="px-3 py-1.5 bg-blue-500/10 hover:bg-blue-500/25 text-blue-400 font-mono font-bold text-sm rounded-lg border border-blue-500/30 transition-all hover:scale-105 active:scale-95">C</button>
-                            <button onclick="insertSymbol('ui-lhs', 'D')" class="px-3 py-1.5 bg-blue-500/10 hover:bg-blue-500/25 text-blue-400 font-mono font-bold text-sm rounded-lg border border-blue-500/30 transition-all hover:scale-105 active:scale-95">D</button>
-                        </div>
-                        <label class="block text-xs font-medium text-slate-500 uppercase tracking-widest mb-2">Quick Insert (RHS)</label>
-                        <div class="flex flex-wrap gap-2">
-                            <button onclick="insertSymbol('ui-rhs', 'ε')" class="px-3 py-1.5 bg-yellow-500/10 hover:bg-yellow-500/25 text-yellow-400 font-mono font-bold text-sm rounded-lg border border-yellow-500/30 transition-all hover:scale-105 active:scale-95" title="Epsilon">ε</button>
-                            <button onclick="insertSymbol('ui-rhs', ' | ')" class="px-3 py-1.5 bg-slate-700 hover:bg-slate-600 text-slate-300 font-mono font-bold text-sm rounded-lg border border-slate-600 transition-all hover:scale-105 active:scale-95">|</button>
-                            <span class="w-px bg-slate-700 mx-1"></span>
-                            <button onclick="insertSymbol('ui-rhs', 'S')" class="px-3 py-1.5 bg-blue-500/10 hover:bg-blue-500/25 text-blue-400 font-mono font-bold text-sm rounded-lg border border-blue-500/30 transition-all hover:scale-105 active:scale-95">S</button>
-                            <button onclick="insertSymbol('ui-rhs', 'A')" class="px-3 py-1.5 bg-blue-500/10 hover:bg-blue-500/25 text-blue-400 font-mono font-bold text-sm rounded-lg border border-blue-500/30 transition-all hover:scale-105 active:scale-95">A</button>
-                            <button onclick="insertSymbol('ui-rhs', 'B')" class="px-3 py-1.5 bg-blue-500/10 hover:bg-blue-500/25 text-blue-400 font-mono font-bold text-sm rounded-lg border border-blue-500/30 transition-all hover:scale-105 active:scale-95">B</button>
-                            <button onclick="insertSymbol('ui-rhs', 'C')" class="px-3 py-1.5 bg-blue-500/10 hover:bg-blue-500/25 text-blue-400 font-mono font-bold text-sm rounded-lg border border-blue-500/30 transition-all hover:scale-105 active:scale-95">C</button>
-                            <button onclick="insertSymbol('ui-rhs', 'D')" class="px-3 py-1.5 bg-blue-500/10 hover:bg-blue-500/25 text-blue-400 font-mono font-bold text-sm rounded-lg border border-blue-500/30 transition-all hover:scale-105 active:scale-95">D</button>
-                            <span class="w-px bg-slate-700 mx-1"></span>
-                            <button onclick="insertSymbol('ui-rhs', 'a')" class="px-3 py-1.5 bg-pink-500/10 hover:bg-pink-500/25 text-pink-400 font-mono font-bold text-sm rounded-lg border border-pink-500/30 transition-all hover:scale-105 active:scale-95">a</button>
-                            <button onclick="insertSymbol('ui-rhs', 'b')" class="px-3 py-1.5 bg-pink-500/10 hover:bg-pink-500/25 text-pink-400 font-mono font-bold text-sm rounded-lg border border-pink-500/30 transition-all hover:scale-105 active:scale-95">b</button>
-                            <button onclick="insertSymbol('ui-rhs', 'c')" class="px-3 py-1.5 bg-pink-500/10 hover:bg-pink-500/25 text-pink-400 font-mono font-bold text-sm rounded-lg border border-pink-500/30 transition-all hover:scale-105 active:scale-95">c</button>
-                        </div>
-                    </div>
-                </div>
-
-                <div id="ui-rules-list" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-                    <!-- Rules added here -->
-                </div>
-
-                <div class="flex justify-end pt-4" id="ui-start-btn-container hidden">
-                    <button onclick="startConversionFromUI()" id="ui-start-btn" class="px-8 py-3 bg-blue-600 hover:bg-blue-500 text-white font-semibold rounded-xl shadow-lg shadow-blue-900/20 transition-all transform hover:scale-[1.02] active:scale-[0.98]">
-                        Start Conversion
                     </button>
                 </div>
             </div>
@@ -218,8 +170,6 @@
         
         let currentGrammar = null;
         let conversionSteps = [];
-        let uiRules = [];
-        let currentTab = 'text';
 
         // Grammar representation: { startSymbol: 'S', productions: [ { lhs: 'S', rhs: ['a', 'B'] }, ... ] }
         
@@ -305,18 +255,28 @@
         }
 
         // --- STEP 2: REMOVE EPSILON ---
+        function getCombinations(arr, k) {
+            const result = [];
+            function bt(start, cur) {
+                if (cur.length === k) { result.push([...cur]); return; }
+                for (let i = start; i < arr.length; i++) { cur.push(arr[i]); bt(i + 1, cur); cur.pop(); }
+            }
+            bt(0, []);
+            return result;
+        }
+
         function step2_RemoveEpsilon(grammar) {
             const before = grammar.clone();
             const changes = [];
-            
-            // 1. Find nullable variables
+            const ruleDetails = [];
+
+            // Phase 1: Find nullable variables
             let nullable = new Set();
             grammar.productions.forEach(p => {
                 if (p.rhs.length === 0 || p.rhs.join('') === 'ε' || p.rhs.join('') === 'eps' || p.rhs.join('') === 'epsilon') {
                     nullable.add(p.lhs);
                 }
             });
-
             let changed = true;
             while (changed) {
                 changed = false;
@@ -331,53 +291,68 @@
             }
 
             if (nullable.size === 0) {
-                return { title: 'Step 2: Remove Epsilon Productions', grammarBefore: before, grammarAfter: grammar.clone(), changes: ['No epsilon productions found.'], status: 'skipped' };
+                return { title: 'Step 2: Remove Epsilon Productions', grammarBefore: before, grammarAfter: grammar.clone(), changes: ['No epsilon productions found.'], status: 'skipped', ruleDetails: [] };
             }
 
             changes.push(`Nullable variables found: {${Array.from(nullable).join(', ')}}`);
 
-            // 2. Generate new productions
+            // Phase 2: Generate grouped combinations
             let newProductions = [];
             grammar.productions.forEach(p => {
-                // Remove existing epsilon
-                if (p.rhs.length === 0 || p.rhs.join('') === 'ε' || p.rhs.join('') === 'eps' || p.rhs.join('') === 'epsilon') {
+                const isEps = p.rhs.length === 0 || p.rhs.join('') === 'ε' || p.rhs.join('') === 'eps' || p.rhs.join('') === 'epsilon';
+                if (isEps) {
+                    ruleDetails.push({ lhs: p.lhs, originalRhs: 'ε', isEpsilonRule: true, nullablePositions: [], groups: [], finalProductions: [] });
                     return;
                 }
-
-                // For each rule, generate all combinations
-                const currentRhs = p.rhs;
-                const indices = [];
-                currentRhs.forEach((s, idx) => { if (nullable.has(s)) indices.push(idx); });
-
-                if (indices.length === 0) {
+                const rhs = p.rhs;
+                const nullIdx = [];
+                const symCount = {};
+                const posLabels = [];
+                rhs.forEach((s, idx) => {
+                    if (nullable.has(s)) {
+                        symCount[s] = (symCount[s] || 0) + 1;
+                        nullIdx.push(idx);
+                        posLabels.push(s + '[' + symCount[s] + ']');
+                    }
+                });
+                if (nullIdx.length === 0) {
                     newProductions.push(p);
+                    ruleDetails.push({ lhs: p.lhs, originalRhs: rhs.join(''), isEpsilonRule: false, nullablePositions: [], groups: [], finalProductions: [rhs.join('')] });
                     return;
                 }
-
-                // Combinations of indices to remove
-                const n = indices.length;
-                for (let i = 0; i < (1 << n); i++) {
-                    const toRemove = new Set();
-                    for (let j = 0; j < n; j++) {
-                        if ((i >> j) & 1) toRemove.add(indices[j]);
-                    }
-
-                    const resultRhs = [];
-                    currentRhs.forEach((s, idx) => {
-                        if (!toRemove.has(idx)) resultRhs.push(s);
+                const n = nullIdx.length;
+                const detail = { lhs: p.lhs, originalRhs: rhs.join(''), isEpsilonRule: false, nullablePositions: posLabels, groups: [], finalProductions: [rhs.join('')] };
+                newProductions.push(p);
+                for (let rc = 1; rc <= n; rc++) {
+                    const group = { count: rc, total: getCombinations(nullIdx, rc).length, combos: [] };
+                    const combos = getCombinations(nullIdx, rc);
+                    combos.forEach(combo => {
+                        const rem = new Set(combo);
+                        const res = [];
+                        rhs.forEach((s, idx) => { if (!rem.has(idx)) res.push(s); });
+                        const resStr = res.join('');
+                        if (res.length === 0 || resStr === '') {
+                            group.combos.push({ rhs: 'ε', skipped: true, reason: 'result is ε' });
+                            return;
+                        }
+                        if (detail.finalProductions.includes(resStr)) {
+                            group.combos.push({ rhs: resStr, skipped: true, reason: 'duplicate' });
+                            return;
+                        }
+                        group.combos.push({ rhs: resStr, skipped: false });
+                        detail.finalProductions.push(resStr);
+                        newProductions.push({ lhs: p.lhs, rhs: res });
                     });
-
-                    if (resultRhs.length > 0) {
-                        newProductions.push({ lhs: p.lhs, rhs: resultRhs });
-                    }
+                    detail.groups.push(group);
                 }
+                ruleDetails.push(detail);
             });
 
             grammar.productions = newProductions;
             grammar.removeDuplicates();
-            changes.push('Generated all combinations for nullable variables and removed original epsilon rules.');
+            changes.push('Generated all grouped combinations and removed ε-productions.');
 
-            return { title: 'Step 2: Remove Epsilon Productions', grammarBefore: before, grammarAfter: grammar.clone(), changes, status: 'applied' };
+            return { title: 'Step 2: Remove Epsilon Productions', grammarBefore: before, grammarAfter: grammar.clone(), changes, status: 'applied', ruleDetails };
         }
 
         // --- STEP 3: REMOVE UNIT PRODUCTIONS ---
@@ -521,53 +496,47 @@
             const before = grammar.clone();
             const changes = [];
             
-            const terminalMap = {}; // 'a' -> 'X', 'b' -> 'Y'...
-            const pairMap = {}; // 'A,B' -> 'Y'
-            const substitutionsTable = []; // Array of { variable, terminal, reason }
+            const registry = {}; 
+            const substitutionsTable = []; 
             
-            const varPool = ['X', 'Y', 'Z', 'G', 'H', 'J', 'K', 'L', 'M', 'N', 'P', 'Q', 'R', 'V', 'W', 'D', 'E', 'F'];
-            let poolIdx = 0;
+            // New variable allocation
+            const allUsedVars = new Set();
+            grammar.getNonTerminals().forEach(v => allUsedVars.add(v));
+            grammar.productions.forEach(p => {
+                p.rhs.forEach(s => allUsedVars.add(s));
+            });
 
-            const getNewVar = (reason, existingPool = []) => {
-                let name = '';
-                // Try from pool first
-                while (poolIdx < varPool.length) {
-                    name = varPool[poolIdx++];
-                    if (!grammar.getNonTerminals().includes(name) && !existingPool.includes(name)) return name;
+            const requestVar = (content, type, reason) => {
+                if (registry[content]) {
+                    return { name: registry[content], reused: true };
                 }
-                // Fallback to sequential
-                let i = 1;
-                while (grammar.getNonTerminals().includes('V' + i) || existingPool.includes('V' + i)) i++;
-                return 'V' + i;
-            };
-
-            const getTerminalVar = (t) => {
-                if (terminalMap[t]) return terminalMap[t];
                 
-                const varName = getNewVar(`terminal '${t}' in mixed RHS`);
-                terminalMap[t] = varName;
-                substitutionsTable.push({ variable: varName, terminal: t, reason: `terminal '${t}' in mixed RHS` });
-                return varName;
-            };
-
-            const getPairVar = (s1, s2, originalRhsStr) => {
-                const key = s1 + ',' + s2;
-                if (pairMap[key]) return pairMap[key];
-
-                const varName = getNewVar(`broke long rule containing ${s1}${s2}`);
-                pairMap[key] = varName;
-                substitutionsTable.push({ 
-                    variable: varName, 
-                    terminal: s1 + s2, 
-                    reason: `broke 3+ symbol rule containing ${s1}${s2}`
-                });
-                return varName;
+                let name = '';
+                for(let i = 0; i < 26; i++) {
+                    const char = String.fromCharCode(65 + i); // A-Z
+                    if (!allUsedVars.has(char)) {
+                        name = char;
+                        break;
+                    }
+                }
+                if (!name) {
+                    let i = 1;
+                    while(allUsedVars.has('V' + i) || allUsedVars.has('X' + i)) i++;
+                    name = 'V' + i;
+                }
+                
+                allUsedVars.add(name);
+                registry[content] = name;
+                substitutionsTable.push({ variable: name, terminal: content, type, reason });
+                return { name, reused: false };
             };
 
             // Phase 1: Terminal replacement for mixed RHS (length >= 2)
             let intermediateProductions = [];
+            
             grammar.productions.forEach(p => {
-                // Rule 1 & 2: Skip if A -> a or A -> BC (two non-terminals)
+                const originalRuleStr = `${p.lhs} → ${p.rhs.join('')}`;
+                
                 if (p.rhs.length === 1 && grammar.isTerminal(p.rhs[0])) {
                     intermediateProductions.push(p);
                     return;
@@ -577,59 +546,79 @@
                     return;
                 }
 
-                // Rule 3: Terminal mixed with other symbols
                 let hasTerminal = p.rhs.some(s => grammar.isTerminal(s));
+                let currentRhs = p.rhs;
+                let step1Str = '';
+                let termSubs = [];
+
                 if (hasTerminal) {
-                    const originalRuleStr = `${p.lhs} &rarr; ${p.rhs.join('')}`;
-                    const subsUsed = [];
-                    const newRhs = p.rhs.map(s => {
+                    currentRhs = p.rhs.map(s => {
                         if (grammar.isTerminal(s)) {
-                            const v = getTerminalVar(s);
-                            subsUsed.push(`${v} &rarr; ${s}`);
+                            const vInfo = requestVar(s, 'Terminal', `terminal '${s}' in mixed RHS`);
+                            const v = vInfo.name;
+                            termSubs.push(`${v}→${s}${vInfo.reused ? ' (reused)' : ''}`);
                             return v;
                         }
                         return s;
                     });
                     
-                    const subInfo = [...new Set(subsUsed)].join(', ');
-                    intermediateProductions.push({ lhs: p.lhs, rhs: newRhs });
-                    changes.push(`${originalRuleStr} &rarr; <span class="text-blue-400 font-bold">${p.lhs} &rarr; ${newRhs.join('')}</span> <span class="text-slate-500 italic text-sm">{ ${subInfo} }</span>`);
-                } else {
-                    intermediateProductions.push(p);
+                    const subInfo = [...new Set(termSubs)].join(', ');
+                    step1Str = `Step 1 (replace terminals): ${p.lhs} → ${currentRhs.join('')} { ${subInfo} }`;
                 }
+
+                intermediateProductions.push({ originalLhs: p.lhs, rhs: currentRhs, originalRuleStr, step1Str });
             });
 
-            // Add original terminal rules (X -> a)
-            Object.entries(terminalMap).forEach(([t, v]) => {
-                intermediateProductions.push({ lhs: v, rhs: [t] });
-            });
-
-            // Phase 3 & 4: Binary splitting (length >= 3)
+            // Phase 2: Binary splitting (length >= 3)
             let finalProductions = [];
 
             intermediateProductions.forEach(p => {
-                if (p.rhs.length <= 2) {
+                if (!p.originalRuleStr) {
+                    // Was untouched
                     finalProductions.push(p);
+                    return;
+                }
+
+                let currentRhs = [...p.rhs];
+                let currentLhs = p.originalLhs;
+
+                if (currentRhs.length <= 2) {
+                    finalProductions.push({ lhs: currentLhs, rhs: currentRhs });
+                    if (p.step1Str) {
+                        changes.push(`<div class="font-mono text-sm text-slate-200 mt-2">${p.originalRuleStr}</div><div class="ml-4 text-blue-300 text-sm font-mono mt-1 border-l-2 border-blue-500/30 pl-3">${p.step1Str}</div>`);
+                    }
                 } else {
-                    // Group LEFT TO RIGHT
-                    const originalRuleStr = `${p.lhs} &rarr; ${p.rhs.join('')}`;
-                    let currentRhs = [...p.rhs];
-                    let currentLhs = p.lhs;
                     const steps = [];
+                    const breakMap = [];
 
                     while (currentRhs.length > 2) {
                         const firstTwo = [currentRhs[0], currentRhs[1]];
-                        const varName = getPairVar(firstTwo[0], firstTwo[1], p.rhs.join(''));
+                        const pairStr = firstTwo.join('');
+                        const vInfo = requestVar(pairStr, 'Binary Split', `first occurrence of pair ${pairStr}`);
+                        const varName = vInfo.name;
                         
                         finalProductions.push({ lhs: varName, rhs: firstTwo });
-                        steps.push(`${varName} &rarr; ${firstTwo.join('')}`);
+                        breakMap.push(`${varName} → ${pairStr}${vInfo.reused ? ' (reused)' : ''}`);
                         
                         currentRhs = [varName, ...currentRhs.slice(2)];
                     }
                     
                     finalProductions.push({ lhs: currentLhs, rhs: currentRhs });
-                    const stepInfo = [...new Set(steps)].join(', ');
-                    changes.push(`${originalRuleStr} &rarr; <span class="text-indigo-400 font-bold">${currentLhs} &rarr; ${currentRhs.join('')}</span> <span class="text-slate-500 italic text-sm">{ ${stepInfo} }</span>`);
+                    breakMap.push(`${currentLhs} → ${currentRhs.join('')}`);
+                    
+                    let htmlChange = `<div class="font-mono text-sm text-slate-200 mt-2">${p.originalRuleStr}</div><div class="ml-4 border-l-2 border-indigo-500/30 pl-3">`;
+                    if (p.step1Str) {
+                        htmlChange += `<div class="text-blue-300 text-sm font-mono mt-1">${p.step1Str}</div>`;
+                    }
+                    htmlChange += `<div class="text-indigo-300 text-sm font-mono mt-1">Step 2 (break binary): { ${breakMap.join(', ')} }</div></div>`;
+                    changes.push(htmlChange);
+                }
+            });
+
+            // Add original terminal rules (X -> a) back
+            Object.entries(registry).forEach(([content, vName]) => {
+                if (content.length === 1 && grammar.isTerminal(content)) {
+                    finalProductions.push({ lhs: vName, rhs: [content] });
                 }
             });
 
@@ -640,8 +629,8 @@
                 title: 'Step 5: CNF Transformation', 
                 grammarBefore: before, 
                 grammarAfter: grammar.clone(), 
-                changes, 
-                status: 'applied',
+                changes: changes.length > 0 ? changes : ['No changes were necessary.'], 
+                status: changes.length > 0 ? 'applied' : 'skipped',
                 substitutions: substitutionsTable
             };
         }
@@ -676,8 +665,8 @@
                         if (alt.substring(i).startsWith('eps')) { symbols.push('ε'); i += 3; continue; }
                         if (alt.substring(i).startsWith('ε')) { symbols.push('ε'); i += 1; continue; }
                         
-                        // NT: Uppercase optionally followed by digits
-                        let match = alt.substring(i).match(/^[A-Z][0-9]*/);
+                        // NT: Single uppercase letter only (digits 0-9 are terminals)
+                        let match = alt.substring(i).match(/^[A-Z]/);
                         if (match) {
                             symbols.push(match[0]);
                             i += match[0].length;
@@ -708,76 +697,12 @@
             el.focus();
         }
 
-        function setTab(tab) {
-            currentTab = tab;
-            document.getElementById('tab-text').className = tab === 'text' ? 'px-6 py-3 font-medium active-tab transition-all' : 'px-6 py-3 font-medium text-slate-400 hover:text-slate-200 transition-all';
-            document.getElementById('tab-ui').className = tab === 'ui' ? 'px-6 py-3 font-medium active-tab transition-all' : 'px-6 py-3 font-medium text-slate-400 hover:text-slate-200 transition-all';
-            
-            document.getElementById('content-text').classList.toggle('hidden', tab !== 'text');
-            document.getElementById('content-ui').classList.toggle('hidden', tab !== 'ui');
-        }
-
-        function addUIRule() {
-            const lhs = document.getElementById('ui-lhs').value.trim();
-            const rhs = document.getElementById('ui-rhs').value.trim();
-            
-            if (!lhs || !rhs) {
-                alert("Please fill both LHS and RHS");
-                return;
-            }
-
-            uiRules.push({ lhs, rhs });
-            renderUIRules();
-            document.getElementById('ui-lhs').value = '';
-            document.getElementById('ui-rhs').value = '';
-        }
-
-        function removeUIRule(index) {
-            uiRules.splice(index, 1);
-            renderUIRules();
-        }
-
-        function renderUIRules() {
-            const container = document.getElementById('ui-rules-list');
-            container.innerHTML = '';
-            uiRules.forEach((rule, index) => {
-                const div = document.createElement('div');
-                div.className = 'bg-slate-800 p-4 rounded-xl border border-slate-700 flex justify-between items-center group hover:border-slate-500 transition-all';
-                div.innerHTML = `
-                    <div class="flex items-center gap-4">
-                        <span class="text-blue-400 font-bold text-xl">${rule.lhs}</span>
-                        <span class="text-slate-500">&rarr;</span>
-                        <span class="text-slate-200 font-mono text-lg">${rule.rhs}</span>
-                    </div>
-                    <button onclick="removeUIRule(${index})" class="text-slate-500 hover:text-red-400 transition-colors">
-                        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
-                    </button>
-                `;
-                container.appendChild(div);
-            });
-            
-            const startBtn = document.getElementById('ui-start-btn');
-            startBtn.parentElement.classList.toggle('hidden', uiRules.length === 0);
-        }
-
         function loadExample() {
-            const example = "S -> aB | bA\nA -> a | aS | bAA\nB -> b | bS | aBB";
-            if (currentTab === 'text') {
-                document.getElementById('rules-input').value = example;
-            } else {
-                uiRules = [
-                    { lhs: 'S', rhs: 'aB | bA' },
-                    { lhs: 'A', rhs: 'a | aS | bAA' },
-                    { lhs: 'B', rhs: 'b | bS | aBB' }
-                ];
-                renderUIRules();
-            }
+            document.getElementById('rules-input').value = "S -> aB | bA\nA -> a | aS | bAA\nB -> b | bS | aBB";
         }
 
         function resetApp() {
             document.getElementById('rules-input').value = '';
-            uiRules = [];
-            renderUIRules();
             conversionSteps = [];
             document.getElementById('flow-section').classList.add('hidden');
             document.getElementById('steps-container').innerHTML = '';
@@ -792,13 +717,6 @@
                 alert("Invalid grammar format. Use: S -> aB | bA");
                 return;
             }
-            runConversion(grammar);
-        }
-
-        function startConversionFromUI() {
-            const text = uiRules.map(r => `${r.lhs} -> ${r.rhs}`).join('\n');
-            const grammar = parseGrammar(text);
-            if (!grammar) return;
             runConversion(grammar);
         }
 
@@ -950,7 +868,7 @@
                                 <div class="w-2 h-2 bg-slate-500 rounded-full"></div> Grammar Before
                             </h4>
                             <div class="bg-slate-900/50 rounded-xl p-4 font-mono text-sm border border-slate-800 max-h-64 overflow-y-auto">
-                                ${formatGrammarTable(step.grammarBefore)}
+                                ${formatGrammarTable(step.grammarBefore, step.grammarAfter, 'before')}
                             </div>
                         </div>
                         <div>
@@ -958,7 +876,7 @@
                                 <div class="w-2 h-2 bg-blue-500 rounded-full animate-pulse"></div> Grammar After
                             </h4>
                             <div class="bg-slate-900 rounded-xl p-4 font-mono text-sm border border-blue-900/30 max-h-64 overflow-y-auto">
-                                ${formatGrammarTable(step.grammarAfter, step.grammarBefore)}
+                                ${formatGrammarTable(step.grammarAfter, step.grammarBefore, 'after')}
                             </div>
                         </div>
                     </div>
@@ -974,6 +892,25 @@
                             `).join('')}
                         </ul>
 
+                        ${index === 1 && step.ruleDetails && step.ruleDetails.length > 0 ? `
+                        <div class="mt-6 pt-6 border-t border-slate-700 space-y-4">
+                            <h4 class="text-sm font-bold text-slate-300 mb-4 uppercase tracking-widest text-center">Detailed Rule-by-Rule Breakdown</h4>
+                            ${step.ruleDetails.map(d => {
+                                if (d.isEpsilonRule) {
+                                    return '<div class="bg-slate-900/50 rounded-xl border border-red-800/30 overflow-hidden"><div class="px-5 py-3 bg-red-900/20 border-b border-red-800/30 flex items-center justify-between"><h5 class="font-mono font-bold text-red-400">Rule: ' + d.lhs + ' &rarr; ε</h5><span class="text-xs text-red-400 bg-red-500/10 px-2 py-1 rounded-full border border-red-500/20 font-bold uppercase">Removed</span></div><div class="p-4 text-sm text-slate-400">This ε-production is removed entirely.</div></div>';
+                                }
+                                if (d.nullablePositions.length === 0) {
+                                    return '<div class="bg-slate-900/50 rounded-xl border border-slate-800 overflow-hidden"><div class="px-5 py-3 bg-slate-800/50 border-b border-slate-700"><h5 class="font-mono font-bold text-slate-200">Rule: ' + d.lhs + ' &rarr; ' + d.originalRhs + '</h5></div><div class="p-4 text-sm text-slate-400">No nullable variables — unchanged.</div></div>';
+                                }
+                                let groupsH = d.groups.map(g => {
+                                    let combosH = g.combos.map(c => c.skipped ? '<span class="px-2 py-1 bg-slate-800 text-slate-600 rounded font-mono text-sm border border-slate-700 line-through" title="' + c.reason + '">' + c.rhs + '</span>' : '<span class="px-2 py-1 bg-emerald-500/10 text-emerald-300 rounded font-mono text-sm border border-emerald-500/20">' + c.rhs + '</span>').join(' ');
+                                    return '<div class="ml-4"><div class="text-xs text-emerald-500/80 uppercase tracking-widest mb-2 font-semibold">Substitute ' + g.count + ' at a time (C(' + d.nullablePositions.length + ',' + g.count + ') = ' + g.total + '):</div><div class="flex flex-wrap gap-2">' + combosH + '</div></div>';
+                                }).join('');
+                                return '<div class="bg-slate-900/50 rounded-xl border border-slate-800 overflow-hidden"><div class="px-5 py-3 bg-slate-800/50 border-b border-slate-700 flex items-center justify-between"><h5 class="font-mono font-bold text-slate-200">Rule: ' + d.lhs + ' &rarr; ' + d.originalRhs + '</h5><span class="text-xs text-slate-500">' + d.nullablePositions.length + ' nullable pos.</span></div><div class="p-5 space-y-4"><div class="flex flex-wrap items-center gap-2"><span class="text-xs text-slate-500 uppercase tracking-widest">Nullable occurrences:</span><span class="text-blue-400 font-mono font-bold text-sm">' + d.nullablePositions.join(', ') + '</span></div><div class="text-xs text-slate-400 font-mono">Original (keep all): ' + d.originalRhs + ' ✓</div>' + groupsH + '<div class="pt-3 border-t border-slate-700"><span class="text-xs text-blue-400 uppercase tracking-widest font-bold">Final: </span><span class="font-mono text-sm text-slate-200">' + d.lhs + ' &rarr; ' + d.finalProductions.join(' | ') + '</span></div></div></div>';
+                            }).join('')}
+                        </div>
+                        ` : ''}
+
                         ${index === 4 && step.substitutions && step.substitutions.length > 0 ? `
                         <div class="mt-8 pt-6 border-t border-slate-700">
                             <h4 class="text-sm font-bold text-slate-300 mb-4 uppercase tracking-widest text-center">New Variable Summary Table</h4>
@@ -983,6 +920,7 @@
                                         <tr>
                                             <th class="py-3 font-semibold border-r border-slate-700">New Var</th>
                                             <th class="py-3 font-semibold border-r border-slate-700 text-pink-400">Replaces</th>
+                                            <th class="py-3 font-semibold border-r border-slate-700 text-slate-300">Type</th>
                                             <th class="py-3 font-semibold text-slate-300">Reason</th>
                                         </tr>
                                     </thead>
@@ -991,6 +929,7 @@
                                             <tr class="border-t border-slate-700 hover:bg-slate-700/30 transition-colors">
                                                 <td class="py-3 font-bold text-blue-400 border-r border-slate-700 font-mono">${sub.variable}</td>
                                                 <td class="py-3 font-mono text-pink-400 font-bold border-r border-slate-700">${sub.terminal}</td>
+                                                <td class="py-3 px-4 text-xs text-slate-400 border-r border-slate-700 text-center">${sub.type}</td>
                                                 <td class="py-3 px-4 text-xs text-slate-400 italic text-left">${sub.reason}</td>
                                             </tr>
                                         `).join('')}
@@ -1039,38 +978,42 @@
             container.appendChild(finalCard);
         }
 
-        function formatGrammarTable(grammar, compareWith = null) {
+        function formatGrammarTable(grammar, otherGrammar, mode = 'after') {
             const grouped = {};
             grammar.productions.forEach(p => {
                 if (!grouped[p.lhs]) grouped[p.lhs] = [];
-                grouped[p.lhs].push(p.rhs.length === 0 ? 'ε' : p.rhs);
+                grouped[p.lhs].push(p.rhs.length === 0 ? 'ε' : p.rhs.join(''));
             });
 
-            const compareGrouped = compareWith ? {} : null;
-            if (compareWith) {
-                compareWith.productions.forEach(p => {
-                    if (!compareGrouped[p.lhs]) compareGrouped[p.lhs] = [];
-                    compareGrouped[p.lhs].push(p.rhs.length === 0 ? 'ε' : p.rhs.join(','));
+            const otherGrouped = {};
+            if (otherGrammar) {
+                otherGrammar.productions.forEach(p => {
+                    if (!otherGrouped[p.lhs]) otherGrouped[p.lhs] = [];
+                    otherGrouped[p.lhs].push(p.rhs.length === 0 ? 'ε' : p.rhs.join(''));
                 });
             }
 
             let html = '<table class="w-full text-left">';
             Object.entries(grouped).forEach(([lhs, rhss]) => {
-                const rhssStrings = rhss.map(r => Array.isArray(r) ? r.join('') : r);
-                const originalRhss = compareGrouped && compareGrouped[lhs] ? compareGrouped[lhs] : [];
+                const otherRhss = otherGrouped[lhs] || [];
                 
-                // Color rows that are new
-                const isNewVar = compareGrouped && !compareGrouped[lhs];
-                const rowClass = isNewVar ? 'bg-green-500/10' : '';
+                const isEntirelyRemoved = mode === 'before' && !otherGrouped[lhs];
+                const isEntirelyNew = mode === 'after' && !otherGrouped[lhs];
+                
+                let rowClass = isEntirelyRemoved ? 'bg-red-500/10' : (isEntirelyNew ? 'bg-blue-500/10' : '');
 
-                html += `<tr class="${rowClass}"><td class="pb-1 pr-4 align-top"><span class="non-terminal">${lhs}</span></td><td class="pb-1 text-slate-500 pr-4 align-top">&rarr;</td><td class="pb-1">`;
+                html += `<tr class="${rowClass}"><td class="pb-1 pr-4 align-top"><span class="non-terminal ${isEntirelyRemoved ? 'text-red-400' : (isEntirelyNew ? 'text-blue-400' : '')}">${lhs}</span></td><td class="pb-1 ${isEntirelyRemoved ? 'text-red-500' : 'text-slate-500'} pr-4 align-top">→</td><td class="pb-1">`;
                 
-                rhssStrings.forEach((rhsStr, i) => {
-                    const isNewProduction = compareGrouped && !originalRhss.includes(rhss[i].toString());
-                    const spanClass = isNewProduction ? 'text-green-400 font-bold' : '';
+                rhss.forEach((rhsStr, i) => {
+                    let spanClass = '';
+                    if (mode === 'before' && !otherRhss.includes(rhsStr)) {
+                        spanClass = 'text-red-400 line-through opacity-80';
+                    } else if (mode === 'after' && !otherRhss.includes(rhsStr)) {
+                        spanClass = isEntirelyNew ? 'text-blue-300 font-bold' : 'text-green-400 font-bold';
+                    }
                     
                     html += `<span class="${spanClass}">${rhsStr}</span>`;
-                    if (i < rhssStrings.length - 1) html += ` <span class="text-slate-600">|</span> `;
+                    if (i < rhss.length - 1) html += ` <span class="text-slate-600">|</span> `;
                 });
                 
                 html += `</td></tr>`;
@@ -1121,8 +1064,7 @@
             });
         }
 
-        // Initialize with empty UI list
-        renderUIRules();
+        // Initialized
 
     </script>
 </body>
